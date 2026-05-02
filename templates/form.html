@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Operations Form</span>
+            <h1 class="page-title">{{ page_title }}</h1>
+            {% if page_subtitle %}
+                <p class="page-subtitle">{{ page_subtitle }}</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="form-shell">
+        <div class="form-card">
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="non-field-errors mb-3">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="form-fields">
+                    {% for field in form %}
+                        <div class="field-group">
+                            {% if field.field.widget.input_type == "checkbox" %}
+                                <div class="checkbox-row">
+                                    {{ field }}
+                                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                </div>
+                            {% else %}
+                                <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                            {% endif %}
+
+                            {% if field.help_text %}
+                                <div class="help-text">{{ field.help_text }}</div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="field-error">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="button">{{ submit_label|default:"Save" }}</button>
+                    <a class="button-secondary" href="{{ cancel_url|default:'/' }}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

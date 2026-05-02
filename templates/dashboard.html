@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Operational Overview</span>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">
+                Snapshot of restaurants, menu coverage, order throughput, support workload, and revenue from completed
+                orders.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="button-secondary" href="{% url 'order-web-list' %}">Review Orders</a>
+            <a class="button-secondary" href="{% url 'ticket-web-list' %}">Review Tickets</a>
+        </div>
+    </section>
+
+    <section class="metrics-grid">
+        <article class="stat-card">
+            <div class="stat-card-header">
+                <p class="stat-label">Total Restaurants</p>
+                <span class="stat-hint">R</span>
+            </div>
+            <p class="stat-value">{{ stats.total_restaurants }}</p>
+            <p class="stat-note">All restaurant records currently available in the platform.</p>
+        </article>
+        <article class="stat-card tone-success">
+            <div class="stat-card-header">
+                <p class="stat-label">Active Restaurants</p>
+                <span class="stat-hint">A</span>
+            </div>
+            <p class="stat-value">{{ stats.active_restaurants }}</p>
+            <p class="stat-note">Locations currently marked as operational and available.</p>
+        </article>
+        <article class="stat-card tone-cyan">
+            <div class="stat-card-header">
+                <p class="stat-label">Total Menu Items</p>
+                <span class="stat-hint">M</span>
+            </div>
+            <p class="stat-value">{{ stats.total_menu_items }}</p>
+            <p class="stat-note">Catalog coverage across every restaurant menu.</p>
+        </article>
+        <article class="stat-card tone-success">
+            <div class="stat-card-header">
+                <p class="stat-label">Available Menu Items</p>
+                <span class="stat-hint">V</span>
+            </div>
+            <p class="stat-value">{{ stats.available_menu_items }}</p>
+            <p class="stat-note">Items that customers can currently order.</p>
+        </article>
+        <article class="stat-card">
+            <div class="stat-card-header">
+                <p class="stat-label">Total Orders</p>
+                <span class="stat-hint">O</span>
+            </div>
+            <p class="stat-value">{{ stats.total_orders }}</p>
+            <p class="stat-note">All order records tracked across restaurants.</p>
+        </article>
+        <article class="stat-card tone-success">
+            <div class="stat-card-header">
+                <p class="stat-label">Completed Orders</p>
+                <span class="stat-hint">C</span>
+            </div>
+            <p class="stat-value">{{ stats.completed_orders }}</p>
+            <p class="stat-note">Orders that reached the final completed state.</p>
+        </article>
+        <article class="stat-card tone-danger">
+            <div class="stat-card-header">
+                <p class="stat-label">Cancelled Orders</p>
+                <span class="stat-hint">X</span>
+            </div>
+            <p class="stat-value">{{ stats.cancelled_orders }}</p>
+            <p class="stat-note">Orders that ended before fulfillment was completed.</p>
+        </article>
+        <article class="stat-card tone-warning">
+            <div class="stat-card-header">
+                <p class="stat-label">Open Tickets</p>
+                <span class="stat-hint">T</span>
+            </div>
+            <p class="stat-value">{{ stats.open_tickets }}</p>
+            <p class="stat-note">Support requests that still require active attention.</p>
+        </article>
+        <article class="stat-card tone-danger">
+            <div class="stat-card-header">
+                <p class="stat-label">Urgent Tickets</p>
+                <span class="stat-hint">!</span>
+            </div>
+            <p class="stat-value">{{ stats.urgent_tickets }}</p>
+            <p class="stat-note">High-priority issues that may affect restaurant operations.</p>
+        </article>
+        <article class="stat-card tone-cyan">
+            <div class="stat-card-header">
+                <p class="stat-label">Completed Revenue</p>
+                <span class="stat-hint">$</span>
+            </div>
+            <p class="stat-value">${{ stats.total_revenue_from_completed_orders|floatformat:2 }}</p>
+            <p class="stat-note">Revenue calculated from orders in the completed state only.</p>
+        </article>
+    </section>
+{% endblock %}

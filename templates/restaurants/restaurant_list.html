@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurants | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Restaurant Directory</span>
+            <h1 class="page-title">Restaurants</h1>
+            <p class="page-subtitle">
+                Browse restaurant records, operating hours, and contact details with quick search support.
+            </p>
+        </div>
+        {% if can_manage_restaurants_ui %}
+            <div class="page-actions">
+                <a class="button" href="{% url 'restaurant-create' %}">Create Restaurant</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="toolbar-card">
+        <div class="toolbar-row">
+            <div class="toolbar-summary">
+                <span class="count-pill">{{ restaurants|length }} restaurant{{ restaurants|length|pluralize }}</span>
+                <span class="toolbar-note">Search by restaurant name, address, or phone.</span>
+            </div>
+            <form method="get" class="filter-form">
+                <div class="filter-grid filter-grid-wide">
+                    <div class="field-group">
+                        <label class="field-label" for="q">Search</label>
+                        <input type="search" name="q" id="q" value="{{ query }}" placeholder="Search name, address, or phone">
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="button">Apply Filter</button>
+                        <a class="button-secondary" href="{% url 'restaurant-web-list' %}">Clear</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="data-card">
+        <div class="data-card-header">
+            <div class="toolbar-summary">
+                <span class="count-pill">Operational records</span>
+                <span class="toolbar-note">Structured list of restaurants currently stored in the system.</span>
+            </div>
+        </div>
+
+        {% if restaurants %}
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Restaurant</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Opening Time</th>
+                        <th>Closing Time</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for restaurant in restaurants %}
+                        <tr>
+                            <td>
+                                <div class="table-primary-text">{{ restaurant.name }}</div>
+                                <div class="table-secondary-text">{{ restaurant.address }}</div>
+                            </td>
+                            <td>{{ restaurant.phone }}</td>
+                            <td>
+                                <span class="status-pill" data-state="{% if restaurant.is_active %}active{% else %}inactive{% endif %}">
+                                    {% if restaurant.is_active %}Active{% else %}Inactive{% endif %}
+                                </span>
+                            </td>
+                            <td>{{ restaurant.opening_time|time:"H:i"|default:"-" }}</td>
+                            <td>{{ restaurant.closing_time|time:"H:i"|default:"-" }}</td>
+                            <td>
+                                <div class="table-actions">
+                                    {% if can_manage_restaurants_ui %}
+                                        <a class="action-link" href="{% url 'restaurant-edit' restaurant.pk %}">Edit</a>
+                                    {% endif %}
+                                    {% if can_delete_restaurants_ui %}
+                                        <a class="action-link action-link-danger" href="{% url 'restaurant-delete' restaurant.pk %}">Delete</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">R</div>
+                <h2 class="empty-title">No restaurants found.</h2>
+                <p class="empty-copy">
+                    Try adjusting the search query or create a new restaurant to start populating the dashboard.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

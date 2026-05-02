@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="hero-surface">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <span class="page-kicker">Internal Operations Platform</span>
+                <h1 class="page-title">Restaurant Ops Dashboard</h1>
+                <p class="hero-body">
+                    A modern Django-based operations hub for restaurants, menus, orders, support workflows, and
+                    operational analytics. The project is designed to feel like a clean internal SaaS tool while
+                    staying simple, maintainable, and interview friendly.
+                </p>
+                <div class="hero-actions">
+                    <a class="button" href="{% url 'dashboard' %}">Open Dashboard</a>
+                    <a class="button-secondary" href="{% url 'restaurant-web-list' %}">View Restaurants</a>
+                    <a class="button-secondary" href="{% url 'order-web-list' %}">View Orders</a>
+                    <a class="button-secondary" href="{% url 'api-docs' %}">API Documentation</a>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="mini-stat-card">
+                    <p class="mini-stat-title">Core capabilities</p>
+                    <p class="mini-stat-copy">
+                        CRUD workflows, analytics, role-based access, and REST APIs for restaurant operations.
+                    </p>
+                </div>
+                <div class="mini-stat-card">
+                    <p class="mini-stat-title">Operational focus</p>
+                    <p class="mini-stat-copy">
+                        Designed to centralize restaurant data, order workflows, and support activity in one consistent interface.
+                    </p>
+                </div>
+                <div class="mini-stat-card">
+                    <p class="mini-stat-title">System interface</p>
+                    <p class="mini-stat-value">Web + API</p>
+                    <p class="mini-stat-copy">A modern web dashboard backed by Django and Django REST Framework.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-4">
+        <div class="page-header">
+            <div>
+                <span class="page-kicker">Core Capabilities</span>
+                <h2 class="page-title">Built for real operations workflows</h2>
+                <p class="page-subtitle">
+                    The interface supports restaurant management, order workflow tracking, support tickets, and
+                    dashboard reporting without introducing frontend complexity.
+                </p>
+            </div>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <h3 class="feature-card-title">Restaurant and menu management</h3>
+                <p class="feature-card-copy">
+                    Manage locations, hours, menu catalog data, pricing, and availability from clean CRUD views.
+                </p>
+            </article>
+            <article class="feature-card">
+                <h3 class="feature-card-title">Order workflow visibility</h3>
+                <p class="feature-card-copy">
+                    Track customer orders through a status workflow with validation and operational list filtering.
+                </p>
+            </article>
+            <article class="feature-card">
+                <h3 class="feature-card-title">Support operations</h3>
+                <p class="feature-card-copy">
+                    Capture issue tickets, prioritize them, and update resolution states with role-based access.
+                </p>
+            </article>
+            <article class="feature-card">
+                <h3 class="feature-card-title">REST API ready</h3>
+                <p class="feature-card-copy">
+                    DRF endpoints mirror the main entities so the project is ready for integrations and future clients.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="mt-4">
+        <div class="page-header">
+            <div>
+                <span class="page-kicker">Quick Links</span>
+                <h2 class="page-title">API endpoints at a glance</h2>
+                <p class="page-subtitle">
+                    Browse the main API entry points or open the lightweight documentation page for the full list.
+                </p>
+            </div>
+        </div>
+        <div class="quick-link-grid">
+            <a class="quick-link-card" href="/api/restaurants/">
+                <h3 class="quick-link-title">Restaurants API</h3>
+                <p class="quick-link-copy">GET, POST, PUT, PATCH, and DELETE support for restaurant resources.</p>
+            </a>
+            <a class="quick-link-card" href="/api/menu-items/">
+                <h3 class="quick-link-title">Menu Items API</h3>
+                <p class="quick-link-copy">Menu catalog endpoints for item listings, categories, pricing, and availability.</p>
+            </a>
+            <a class="quick-link-card" href="/api/orders/">
+                <h3 class="quick-link-title">Orders API</h3>
+                <p class="quick-link-copy">Create and manage orders, then update order status with workflow validation.</p>
+            </a>
+            <a class="quick-link-card" href="/api/tickets/">
+                <h3 class="quick-link-title">Tickets API</h3>
+                <p class="quick-link-copy">Support ticket endpoints for issue tracking and operational follow-up.</p>
+            </a>
+            <a class="quick-link-card" href="/api/analytics/dashboard/">
+                <h3 class="quick-link-title">Analytics API</h3>
+                <p class="quick-link-copy">Aggregated metrics for restaurants, orders, tickets, and completed-order revenue.</p>
+            </a>
+            <a class="quick-link-card" href="{% url 'api-docs' %}">
+                <h3 class="quick-link-title">API Documentation</h3>
+                <p class="quick-link-copy">A structured overview of methods, routes, and endpoint purpose.</p>
+            </a>
+        </div>
+    </section>
+{% endblock %}

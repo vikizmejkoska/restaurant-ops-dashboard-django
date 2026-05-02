@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Orders | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Order Operations</span>
+            <h1 class="page-title">Orders</h1>
+            <p class="page-subtitle">
+                Monitor restaurant orders, search by customer or location, and filter by workflow status or restaurant.
+            </p>
+        </div>
+        {% if can_manage_orders_ui %}
+            <div class="page-actions">
+                <a class="button" href="{% url 'order-create' %}">Create Order</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="toolbar-card">
+        <div class="toolbar-row">
+            <div class="toolbar-summary">
+                <span class="count-pill">{{ orders|length }} order{{ orders|length|pluralize }}</span>
+                <span class="toolbar-note">Filter by customer search, status, and restaurant assignment.</span>
+            </div>
+            <form method="get" class="filter-form">
+                <div class="filter-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="q">Search</label>
+                        <input type="search" name="q" id="q" value="{{ query }}" placeholder="Search customer, phone, or restaurant">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="status">Status</label>
+                        <select name="status" id="status">
+                            <option value="">All statuses</option>
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="restaurant">Restaurant</label>
+                        <select name="restaurant" id="restaurant">
+                            <option value="">All restaurants</option>
+                            {% for restaurant in restaurants %}
+                                <option value="{{ restaurant.id }}"{% if selected_restaurant == restaurant.id|stringformat:'s' %} selected{% endif %}>{{ restaurant.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="button">Apply Filter</button>
+                        <a class="button-secondary" href="{% url 'order-web-list' %}">Clear</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="data-card">
+        <div class="data-card-header">
+            <div class="toolbar-summary">
+                <span class="count-pill">Workflow tracking</span>
+                <span class="toolbar-note">Orders are presented with compact workflow state and action shortcuts.</span>
+            </div>
+        </div>
+
+        {% if orders %}
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Restaurant</th>
+                        <th>Status</th>
+                        <th>Total Price</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>
+                                <div class="table-primary-text">#{{ order.id }} {{ order.customer_name }}</div>
+                                <div class="table-secondary-text">{{ order.customer_phone|default:"No phone provided" }}</div>
+                            </td>
+                            <td>{{ order.restaurant.name }}</td>
+                            <td>
+                                <span class="status-pill" data-order-status="{{ order.status }}">{{ order.get_status_display }}</span>
+                            </td>
+                            <td>${{ order.total_price|floatformat:2 }}</td>
+                            <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                <div class="table-actions">
+                                    {% if can_manage_orders_ui %}
+                                        <a class="action-link" href="{% url 'order-edit' order.pk %}">Edit</a>
+                                    {% endif %}
+                                    {% if can_update_order_status_ui %}
+                                        <a class="action-link" href="{% url 'order-status-web' order.pk %}">Update Status</a>
+                                    {% endif %}
+                                    {% if can_delete_orders_ui %}
+                                        <a class="action-link action-link-danger" href="{% url 'order-delete' order.pk %}">Delete</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">O</div>
+                <h2 class="empty-title">No orders found.</h2>
+                <p class="empty-copy">
+                    Adjust the search or filters, or create a new order to start tracking workflow states.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

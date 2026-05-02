@@ -1,0 +1,45 @@
+from .permissions import (
+    can_access_dashboard,
+    can_access_menu_items,
+    can_access_orders,
+    can_access_restaurants,
+    can_access_tickets,
+    can_delete_menu_items,
+    can_delete_orders,
+    can_delete_restaurants,
+    can_delete_tickets,
+    can_manage_menu_items,
+    can_manage_orders,
+    can_manage_restaurants,
+    can_manage_tickets,
+    can_update_order_status,
+    can_update_ticket_status,
+    is_admin,
+    is_restaurant_manager,
+    is_support_agent,
+)
+
+
+def role_flags(request):
+    user = request.user
+    return {
+        "is_admin_user": is_admin(user),
+        "is_restaurant_manager_user": is_restaurant_manager(user),
+        "is_support_agent_user": is_support_agent(user),
+        "can_view_dashboard_ui": can_access_dashboard(user),
+        "can_view_restaurants_ui": can_access_restaurants(user),
+        "can_manage_restaurants_ui": can_manage_restaurants(user),
+        "can_delete_restaurants_ui": can_delete_restaurants(user),
+        "can_view_menu_items_ui": can_access_menu_items(user),
+        "can_manage_menu_items_ui": can_manage_menu_items(user),
+        "can_delete_menu_items_ui": can_delete_menu_items(user),
+        "can_view_orders_ui": can_access_orders(user),
+        "can_manage_orders_ui": can_manage_orders(user),
+        "can_delete_orders_ui": can_delete_orders(user),
+        "can_update_order_status_ui": can_update_order_status(user),
+        "can_view_tickets_ui": can_access_tickets(user),
+        "can_manage_tickets_ui": can_manage_tickets(user),
+        "can_delete_tickets_ui": can_delete_tickets(user),
+        "can_update_ticket_status_ui": can_update_ticket_status(user),
+        "show_admin_link": is_admin(user) or getattr(user, "is_staff", False),
+    }

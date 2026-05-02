@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="login-layout">
+        <div class="login-card text-center">
+            <span class="page-kicker">Permission Required</span>
+            <h1 class="page-title mt-3">Access denied</h1>
+            <p class="page-subtitle mx-auto">
+                {{ permission_message|default:"You do not have permission to access this page." }}
+            </p>
+            <div class="hero-actions justify-content-center mt-4">
+                <a class="button" href="{% url back_url_name %}">{{ back_label|default:"Back to dashboard" }}</a>
+                <a class="button-secondary" href="{% url 'home' %}">Go to home</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

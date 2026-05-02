@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Menu Items | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Menu Catalog</span>
+            <h1 class="page-title">Menu Items</h1>
+            <p class="page-subtitle">
+                Review menu items across restaurants, search by item or restaurant, and filter by category or availability.
+            </p>
+        </div>
+        {% if can_manage_menu_items_ui %}
+            <div class="page-actions">
+                <a class="button" href="{% url 'menu-item-create' %}">Create Menu Item</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="toolbar-card">
+        <div class="toolbar-row">
+            <div class="toolbar-summary">
+                <span class="count-pill">{{ menu_items|length }} menu item{{ menu_items|length|pluralize }}</span>
+                <span class="toolbar-note">Filter by category, restaurant search, and availability status.</span>
+            </div>
+            <form method="get" class="filter-form">
+                <div class="filter-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="q">Search</label>
+                        <input type="search" name="q" id="q" value="{{ query }}" placeholder="Search item or restaurant">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="category">Category</label>
+                        <select name="category" id="category">
+                            <option value="">All categories</option>
+                            {% for value, label in category_choices %}
+                                <option value="{{ value }}"{% if selected_category == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="available">Availability</label>
+                        <select name="available" id="available">
+                            <option value="">All items</option>
+                            <option value="true"{% if selected_available == 'true' %} selected{% endif %}>Available</option>
+                            <option value="false"{% if selected_available == 'false' %} selected{% endif %}>Unavailable</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="button">Apply Filter</button>
+                        <a class="button-secondary" href="{% url 'menu-item-web-list' %}">Clear</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="data-card">
+        <div class="data-card-header">
+            <div class="toolbar-summary">
+                <span class="count-pill">Catalog overview</span>
+                <span class="toolbar-note">Menu inventory with pricing, categories, and live availability.</span>
+            </div>
+        </div>
+
+        {% if menu_items %}
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Menu Item</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Preparation</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for menu_item in menu_items %}
+                        <tr>
+                            <td>
+                                <div class="table-primary-text">{{ menu_item.name }}</div>
+                                <div class="table-secondary-text">{{ menu_item.restaurant.name }}</div>
+                            </td>
+                            <td>{{ menu_item.get_category_display }}</td>
+                            <td>${{ menu_item.price|floatformat:2 }}</td>
+                            <td>{{ menu_item.preparation_time }} min</td>
+                            <td>
+                                <span class="status-pill" data-state="{% if menu_item.is_available %}available{% else %}unavailable{% endif %}">
+                                    {% if menu_item.is_available %}Available{% else %}Unavailable{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    {% if can_manage_menu_items_ui %}
+                                        <a class="action-link" href="{% url 'menu-item-edit' menu_item.pk %}">Edit</a>
+                                    {% endif %}
+                                    {% if can_delete_menu_items_ui %}
+                                        <a class="action-link action-link-danger" href="{% url 'menu-item-delete' menu_item.pk %}">Delete</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">M</div>
+                <h2 class="empty-title">No menu items found.</h2>
+                <p class="empty-copy">
+                    Adjust the filters or create a new menu item to begin building the restaurant catalog.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="login-layout">
+        <div class="login-card">
+            <span class="page-kicker">Authentication</span>
+            <h1 class="page-title mt-3">Login</h1>
+            <p class="page-subtitle">
+                Sign in to access the operations dashboard, team workflows, and protected management pages.
+            </p>
+
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="non-field-errors mb-3">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="form-fields">
+                    <div class="field-group">
+                        <label class="field-label" for="{{ form.username.id_for_label }}">Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="field-error">{{ form.username.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="{{ form.password.id_for_label }}">Password</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="field-error">{{ form.password.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div class="form-footer">
+                    <button type="submit" class="button">Login</button>
+                    <a class="button-secondary" href="{% url 'home' %}">Back to Home</a>
+                </div>
+            </form>
+
+            <div class="login-helper">
+                <h3>Demo accounts</h3>
+                <ul class="credentials-list">
+                    <li><strong>admin_user</strong> / admin12345</li>
+                    <li><strong>manager_user</strong> / manager12345</li>
+                    <li><strong>support_user</strong> / support12345</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+{% endblock %}

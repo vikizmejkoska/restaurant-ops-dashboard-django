@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}API Docs | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Developer Reference</span>
+            <h1 class="page-title">API Documentation</h1>
+            <p class="page-subtitle">
+                Lightweight reference for the REST API routes exposed by the project. Use this page as a quick guide
+                when testing endpoints manually or integrating the backend with another client.
+            </p>
+        </div>
+    </section>
+
+    <section class="docs-grid">
+        {% for section in sections %}
+            <article class="docs-card">
+                <h2>{{ section.title }}</h2>
+                <p class="docs-copy">{{ section.description }}</p>
+                <div class="endpoint-list">
+                    {% for endpoint in section.endpoints %}
+                        <div class="endpoint-item">
+                            <div class="endpoint-methods">
+                                {% for method in endpoint.methods %}
+                                    <span class="method-badge {{ method|lower }}">{{ method }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="endpoint-path">{{ endpoint.path }}</div>
+                            <p class="endpoint-summary">{{ endpoint.summary }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% endblock %}

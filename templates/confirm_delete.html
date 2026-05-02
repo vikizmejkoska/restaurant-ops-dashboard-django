@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Delete Confirmation</span>
+            <h1 class="page-title">{{ page_title }}</h1>
+            {% if page_subtitle %}
+                <p class="page-subtitle">{{ page_subtitle }}</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="form-shell">
+        <div class="danger-card">
+            <h2 class="danger-title">Confirm permanent removal</h2>
+            <p class="danger-copy">
+                You are about to delete <strong>{{ object_label|default:object }}</strong>. This action is intended
+                for irreversible cleanup and should be used with care.
+            </p>
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                <div class="form-footer">
+                    <button type="submit" class="button-danger">{{ delete_label|default:"Delete" }}</button>
+                    <a class="button-secondary" href="{{ cancel_url|default:'/' }}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

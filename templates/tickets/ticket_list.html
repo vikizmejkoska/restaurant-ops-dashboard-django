@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Support Tickets | Restaurant Ops Dashboard{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <span class="page-kicker">Support Workflow</span>
+            <h1 class="page-title">Support Tickets</h1>
+            <p class="page-subtitle">
+                Track issue reports, filter by status and priority, and keep operational follow-up visible for the team.
+            </p>
+        </div>
+        {% if can_manage_tickets_ui %}
+            <div class="page-actions">
+                <a class="button" href="{% url 'ticket-create' %}">Create Ticket</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="toolbar-card">
+        <div class="toolbar-row">
+            <div class="toolbar-summary">
+                <span class="count-pill">{{ tickets|length }} support ticket{{ tickets|length|pluralize }}</span>
+                <span class="toolbar-note">Search by restaurant or issue details and filter by workflow state.</span>
+            </div>
+            <form method="get" class="filter-form">
+                <div class="filter-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="q">Search</label>
+                        <input type="search" name="q" id="q" value="{{ query }}" placeholder="Search restaurant, issue type, or description">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="status">Status</label>
+                        <select name="status" id="status">
+                            <option value="">All statuses</option>
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="priority">Priority</label>
+                        <select name="priority" id="priority">
+                            <option value="">All priorities</option>
+                            {% for value, label in priority_choices %}
+                                <option value="{{ value }}"{% if selected_priority == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="button">Apply Filter</button>
+                        <a class="button-secondary" href="{% url 'ticket-web-list' %}">Clear</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="data-card">
+        <div class="data-card-header">
+            <div class="toolbar-summary">
+                <span class="count-pill">Issue queue</span>
+                <span class="toolbar-note">Ticket status and priority remain visible directly inside the table.</span>
+            </div>
+        </div>
+
+        {% if tickets %}
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Restaurant</th>
+                        <th>Order</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for ticket in tickets %}
+                        <tr>
+                            <td>
+                                <div class="table-primary-text">#{{ ticket.id }} {{ ticket.issue_type }}</div>
+                                <div class="table-secondary-text">{{ ticket.description|truncatechars:72 }}</div>
+                            </td>
+                            <td>{{ ticket.restaurant.name }}</td>
+                            <td>
+                                {% if ticket.order %}
+                                    #{{ ticket.order.id }}
+                                {% else %}
+                                    <span class="table-secondary-text">Not linked</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="status-pill" data-ticket-priority="{{ ticket.priority }}">{{ ticket.get_priority_display }}</span>
+                            </td>
+                            <td>
+                                <span class="status-pill" data-ticket-status="{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+                            </td>
+                            <td>{{ ticket.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                <div class="table-actions table-actions-nowrap">
+                                    {% if can_manage_tickets_ui %}
+                                        <a class="action-link" href="{% url 'ticket-edit' ticket.pk %}">Edit</a>
+                                    {% endif %}
+                                    {% if can_update_ticket_status_ui %}
+                                        <a class="action-link" href="{% url 'ticket-status-web' ticket.pk %}">Update Status</a>
+                                    {% endif %}
+                                    {% if can_delete_tickets_ui %}
+                                        <a class="action-link action-link-danger" href="{% url 'ticket-delete' ticket.pk %}">Delete</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">T</div>
+                <h2 class="empty-title">No support tickets found.</h2>
+                <p class="empty-copy">
+                    Broaden the filters or create a new ticket so the support workflow has something to track.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
